@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emoji Mood Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Liquid background -->
+    <div class="liquid-background">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="blob blob-4"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>😊 Emoji Mood Detector 🎭</h1>
+            <p class="subtitle">Enter text with emojis and we'll detect your mood!</p>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <textarea 
+                    id="textInput" 
+                    placeholder="Type your message with emojis here... 😊 😢 😡 ❤️"
+                    rows="6"
+                ></textarea>
+                <button id="detectBtn" onclick="detectMood()">Detect Mood 🔍</button>
+            </div>
+
+            <div id="results" class="results hidden">
+                <div class="mood-display">
+                    <div class="mood-emoji" id="moodEmoji"></div>
+                    <h2 id="primaryMood"></h2>
+                    <p class="description" id="moodDescription"></p>
+                    <div class="confidence-bar">
+                        <div class="confidence-fill" id="confidenceFill"></div>
+                    </div>
+                    <p class="confidence-text">
+                        Confidence: <span id="confidenceValue"></span>%
+                    </p>
+                </div>
+
+                <div class="detected-emojis">
+                    <h3>Detected Emojis</h3>
+                    <div id="emojiList" class="emoji-grid"></div>
+                </div>
+
+                <div class="mood-breakdown">
+                    <h3>Mood Analysis</h3>
+                    <div id="moodList"></div>
+                </div>
+            </div>
+
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Analyzing your mood...</p>
+            </div>
+
+            <div id="error" class="error hidden"></div>
+        </main>
+
+        <footer>
+            <p>💡 Tip: Use emojis and descriptive words to get better results!</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
